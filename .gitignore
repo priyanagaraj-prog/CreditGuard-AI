@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environment / secrets
+.env
+*.key
+secrets.toml
+
+# Dataset (large, licensed - never commit)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Local databases
+database/*.db
+database/*.sqlite*
+
+# Models: only the final deployable model is committed (see README for
+# size limits / Git LFS). Candidate models stay local.
+models/candidates/
+models/*.pkl
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local Python environments
+.venv*/
+

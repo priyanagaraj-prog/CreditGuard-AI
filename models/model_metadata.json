@@ -1,0 +1,83 @@
+{
+  "model_name": "lightgbm",
+  "display_name": "LightGBM",
+  "strategy": "class_weight",
+  "strategy_label": "Class weighting",
+  "params": {
+    "n_estimators": 200,
+    "num_leaves": 31,
+    "learning_rate": 0.1,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "min_child_samples": 20
+  },
+  "threshold": 0.6385142951777859,
+  "threshold_rule": "maximise F1 on validation data",
+  "risk_medium_fraction": 0.5,
+  "feature_columns": [
+    "Time",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount"
+  ],
+  "trained_at": "2026-12-19T05:49:16+00:00",
+  "library_versions": {
+    "python": "3.12.10",
+    "scikit-learn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  },
+  "split": {
+    "strategy": "stratified_random",
+    "train": {
+      "rows": 170235,
+      "fraud": 284,
+      "fraud_percentage": 0.16682820806532148
+    },
+    "val": {
+      "rows": 56745,
+      "fraud": 94,
+      "fraud_percentage": 0.16565336152965018
+    },
+    "test": {
+      "rows": 56746,
+      "fraud": 95,
+      "fraud_percentage": 0.16741268107003138
+    }
+  },
+  "cleaning": {
+    "rows_in": 284807,
+    "null_target_removed": 0,
+    "duplicates_removed": 1081,
+    "rows_out": 283726
+  },
+  "quick_mode": false,
+  "seed": 42,
+  "disclaimer": "Educational prototype. Scores are model outputs on an anonymised public dataset, not calibrated real-world fraud probabilities, and must not be used for real payment authorisation."
+}

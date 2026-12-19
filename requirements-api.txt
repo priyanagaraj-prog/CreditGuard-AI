@@ -1,0 +1,12 @@
+# Minimal dependencies to SERVE the trained model with FastAPI (e.g. on Render).
+# Versions must be compatible with the ones used for training (see models/model_metadata.json).
+pandas>=2.2
+numpy>=1.26
+joblib>=1.3
+scikit-learn>=1.4
+imbalanced-learn>=0.12
+xgboost>=2.0
+lightgbm>=4.3
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6

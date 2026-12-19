@@ -1,0 +1,258 @@
+{
+  "native": [
+    {
+      "feature": "V14",
+      "importance": 361.0
+    },
+    {
+      "feature": "V4",
+      "importance": 308.0
+    },
+    {
+      "feature": "hour_sin",
+      "importance": 245.0
+    },
+    {
+      "feature": "V12",
+      "importance": 243.0
+    },
+    {
+      "feature": "V24",
+      "importance": 220.0
+    },
+    {
+      "feature": "V3",
+      "importance": 217.0
+    },
+    {
+      "feature": "V10",
+      "importance": 212.0
+    },
+    {
+      "feature": "V11",
+      "importance": 212.0
+    },
+    {
+      "feature": "V26",
+      "importance": 206.0
+    },
+    {
+      "feature": "V8",
+      "importance": 203.0
+    },
+    {
+      "feature": "V19",
+      "importance": 201.0
+    },
+    {
+      "feature": "V16",
+      "importance": 199.0
+    },
+    {
+      "feature": "V15",
+      "importance": 198.0
+    },
+    {
+      "feature": "Amount_log",
+      "importance": 189.0
+    },
+    {
+      "feature": "V13",
+      "importance": 186.0
+    },
+    {
+      "feature": "V7",
+      "importance": 182.0
+    },
+    {
+      "feature": "V1",
+      "importance": 179.0
+    },
+    {
+      "feature": "V18",
+      "importance": 178.0
+    },
+    {
+      "feature": "V6",
+      "importance": 174.0
+    },
+    {
+      "feature": "V28",
+      "importance": 174.0
+    },
+    {
+      "feature": "V25",
+      "importance": 171.0
+    },
+    {
+      "feature": "V27",
+      "importance": 169.0
+    },
+    {
+      "feature": "V22",
+      "importance": 168.0
+    },
+    {
+      "feature": "V17",
+      "importance": 163.0
+    },
+    {
+      "feature": "hour_cos",
+      "importance": 162.0
+    },
+    {
+      "feature": "V2",
+      "importance": 161.0
+    },
+    {
+      "feature": "V9",
+      "importance": 159.0
+    },
+    {
+      "feature": "V23",
+      "importance": 151.0
+    },
+    {
+      "feature": "V21",
+      "importance": 145.0
+    },
+    {
+      "feature": "V5",
+      "importance": 139.0
+    },
+    {
+      "feature": "V20",
+      "importance": 125.0
+    }
+  ],
+  "native_method": "Model feature importance (impurity / split gain)",
+  "contribution": [
+    {
+      "feature": "V4",
+      "importance": 0.9500223611699364
+    },
+    {
+      "feature": "V14",
+      "importance": 0.8601132511184885
+    },
+    {
+      "feature": "V12",
+      "importance": 0.4427265010635754
+    },
+    {
+      "feature": "V3",
+      "importance": 0.4151692708679982
+    },
+    {
+      "feature": "V8",
+      "importance": 0.37042373952879126
+    },
+    {
+      "feature": "V11",
+      "importance": 0.34565001514945837
+    },
+    {
+      "feature": "V1",
+      "importance": 0.32320129882007514
+    },
+    {
+      "feature": "V15",
+      "importance": 0.3063728240639322
+    },
+    {
+      "feature": "V7",
+      "importance": 0.24870835277642334
+    },
+    {
+      "feature": "V10",
+      "importance": 0.2434639875591766
+    },
+    {
+      "feature": "V16",
+      "importance": 0.2242922311643712
+    },
+    {
+      "feature": "V18",
+      "importance": 0.21895587702222308
+    },
+    {
+      "feature": "V27",
+      "importance": 0.17544919271470769
+    },
+    {
+      "feature": "V28",
+      "importance": 0.17258476778746665
+    },
+    {
+      "feature": "V21",
+      "importance": 0.16941179247771668
+    },
+    {
+      "feature": "V6",
+      "importance": 0.16505391370649283
+    },
+    {
+      "feature": "V24",
+      "importance": 0.16470961528130446
+    },
+    {
+      "feature": "hour_sin",
+      "importance": 0.16224949856678667
+    },
+    {
+      "feature": "V13",
+      "importance": 0.16035532460424493
+    },
+    {
+      "feature": "V26",
+      "importance": 0.14768259232713093
+    },
+    {
+      "feature": "V25",
+      "importance": 0.13022360803823083
+    },
+    {
+      "feature": "V2",
+      "importance": 0.12912522804490298
+    },
+    {
+      "feature": "V23",
+      "importance": 0.12494521543225405
+    },
+    {
+      "feature": "hour_cos",
+      "importance": 0.12425584077665908
+    },
+    {
+      "feature": "V20",
+      "importance": 0.12384904158791023
+    },
+    {
+      "feature": "V22",
+      "importance": 0.1194436241641827
+    },
+    {
+      "feature": "V5",
+      "importance": 0.11715520258354102
+    },
+    {
+      "feature": "Amount_log",
+      "importance": 0.11558682768057599
+    },
+    {
+      "feature": "V17",
+      "importance": 0.11262527806708869
+    },
+    {
+      "feature": "V9",
+      "importance": 0.11040191916250709
+    },
+    {
+      "feature": "V19",
+      "importance": 0.07407337559184098
+    }
+  ],
+  "contribution_method": "Mean |TreeSHAP (LightGBM, log-odds)|",
+  "contribution_note": "Computed on 94 fraud rows plus 1500 random legitimate rows from validation data.",
+  "model": "lightgbm"
+}

@@ -1,0 +1,398 @@
+{
+  "generated_at": "2026-12-19T05:49:16+00:00",
+  "primary_split": "stratified_random (60/20/20)",
+  "primary_split_reason": "Stratified random splitting gives each part enough fraud cases for stable model selection; the chronological split is run as a robustness check.",
+  "selection_rule": "Highest validation AUPRC; threshold tuned on validation; test set used once.",
+  "selection_rationale": "Chosen by the highest validation Average Precision (AUPRC = 0.8870) among 5 tuned candidates, because AUPRC is threshold-independent and focuses on the rare fraud class. The decision threshold 0.6385 maximises F1 on validation data (validation precision 0.953, recall 0.862). Runner-up: XGBoost (AUPRC 0.8844, gap 0.0026). The gap is small and validation contains only 94 fraud cases, so the ranking between these two should be treated as uncertain.",
+  "final": {
+    "model": "lightgbm",
+    "display_name": "LightGBM",
+    "strategy": "class_weight",
+    "strategy_label": "Class weighting",
+    "params": {
+      "n_estimators": 200,
+      "num_leaves": 31,
+      "learning_rate": 0.1,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_samples": 20
+    },
+    "threshold": 0.6385142951777859,
+    "validation": {
+      "threshold": 0.6385142951777859,
+      "accuracy": 0.9997004141334038,
+      "precision": 0.9529411764705882,
+      "recall": 0.8617021276595744,
+      "f1": 0.9050279329608938,
+      "roc_auc": 0.9689545582752478,
+      "auprc": 0.8870183782091374,
+      "confusion_matrix": {
+        "tn": 56647,
+        "fp": 4,
+        "fn": 13,
+        "tp": 81
+      },
+      "n": 56745,
+      "n_fraud": 94,
+      "prevalence": 0.0016565336152965019
+    },
+    "test": {
+      "threshold": 0.6385142951777859,
+      "accuracy": 0.9994889507630493,
+      "precision": 0.9230769230769231,
+      "recall": 0.7578947368421053,
+      "f1": 0.8323699421965319,
+      "roc_auc": 0.9686824871396333,
+      "auprc": 0.8255822234979784,
+      "confusion_matrix": {
+        "tn": 56645,
+        "fp": 6,
+        "fn": 23,
+        "tp": 72
+      },
+      "n": 56746,
+      "n_fraud": 95,
+      "prevalence": 0.0016741268107003137
+    }
+  },
+  "models": {
+    "logistic_regression": {
+      "display_name": "Logistic Regression",
+      "strategy": "smote",
+      "params": {
+        "C": 1.0
+      },
+      "threshold": 0.9757970876628016,
+      "train_auprc": 0.7478123554317514,
+      "validation": {
+        "threshold": 0.9757970876628016,
+        "accuracy": 0.9993655828707375,
+        "precision": 0.7959183673469388,
+        "recall": 0.8297872340425532,
+        "f1": 0.8125,
+        "roc_auc": 0.9791493042319209,
+        "auprc": 0.8028335935782138,
+        "confusion_matrix": {
+          "tn": 56631,
+          "fp": 20,
+          "fn": 16,
+          "tp": 78
+        },
+        "n": 56745,
+        "n_fraud": 94,
+        "prevalence": 0.0016565336152965019
+      },
+      "test": {
+        "threshold": 0.9757970876628016,
+        "accuracy": 0.9992951045007578,
+        "precision": 0.8160919540229885,
+        "recall": 0.7473684210526316,
+        "f1": 0.7802197802197802,
+        "roc_auc": 0.9576136064862514,
+        "auprc": 0.6962391546841565,
+        "confusion_matrix": {
+          "tn": 56635,
+          "fp": 16,
+          "fn": 24,
+          "tp": 71
+        },
+        "n": 56746,
+        "n_fraud": 95,
+        "prevalence": 0.0016741268107003137
+      },
+      "fit_seconds": 1.7277576923370361
+    },
+    "decision_tree": {
+      "display_name": "Decision Tree",
+      "strategy": "none",
+      "params": {
+        "max_depth": 8,
+        "min_samples_leaf": 20
+      },
+      "threshold": 0.3,
+      "train_auprc": 0.8485002195515319,
+      "validation": {
+        "threshold": 0.3,
+        "accuracy": 0.9995594325491233,
+        "precision": 0.8709677419354839,
+        "recall": 0.8617021276595744,
+        "f1": 0.8663101604278075,
+        "roc_auc": 0.9531021780614941,
+        "auprc": 0.8099084383516824,
+        "confusion_matrix": {
+          "tn": 56639,
+          "fp": 12,
+          "fn": 13,
+          "tp": 81
+        },
+        "n": 56745,
+        "n_fraud": 94,
+        "prevalence": 0.0016565336152965019
+      },
+      "test": {
+        "threshold": 0.3,
+        "accuracy": 0.9993127268882388,
+        "precision": 0.85,
+        "recall": 0.7157894736842105,
+        "f1": 0.7771428571428571,
+        "roc_auc": 0.9198015736239152,
+        "auprc": 0.7348857816402079,
+        "confusion_matrix": {
+          "tn": 56639,
+          "fp": 12,
+          "fn": 27,
+          "tp": 68
+        },
+        "n": 56746,
+        "n_fraud": 95,
+        "prevalence": 0.0016741268107003137
+      },
+      "fit_seconds": 4.27031135559082
+    },
+    "random_forest": {
+      "display_name": "Random Forest",
+      "strategy": "smote",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 12,
+        "min_samples_leaf": 2,
+        "max_features": "log2"
+      },
+      "threshold": 0.7153658439492042,
+      "train_auprc": 0.9851472108197367,
+      "validation": {
+        "threshold": 0.7153658439492042,
+        "accuracy": 0.9996299233412635,
+        "precision": 0.9397590361445783,
+        "recall": 0.8297872340425532,
+        "f1": 0.8813559322033898,
+        "roc_auc": 0.9744546395868395,
+        "auprc": 0.8783626192768643,
+        "confusion_matrix": {
+          "tn": 56646,
+          "fp": 5,
+          "fn": 16,
+          "tp": 78
+        },
+        "n": 56745,
+        "n_fraud": 94,
+        "prevalence": 0.0016565336152965019
+      },
+      "test": {
+        "threshold": 0.7153658439492042,
+        "accuracy": 0.9994713283755683,
+        "precision": 0.9577464788732394,
+        "recall": 0.7157894736842105,
+        "f1": 0.8192771084337349,
+        "roc_auc": 0.980452614298628,
+        "auprc": 0.8179787625231699,
+        "confusion_matrix": {
+          "tn": 56648,
+          "fp": 3,
+          "fn": 27,
+          "tp": 68
+        },
+        "n": 56746,
+        "n_fraud": 95,
+        "prevalence": 0.0016741268107003137
+      },
+      "fit_seconds": 10.963615655899048
+    },
+    "xgboost": {
+      "display_name": "XGBoost",
+      "strategy": "none",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 5,
+        "learning_rate": 0.1,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 1
+      },
+      "threshold": 0.7094265222549438,
+      "train_auprc": 1.0,
+      "validation": {
+        "threshold": 0.7094265222549438,
+        "accuracy": 0.9996651687373337,
+        "precision": 0.9746835443037974,
+        "recall": 0.8191489361702128,
+        "f1": 0.8901734104046243,
+        "roc_auc": 0.975193016442218,
+        "auprc": 0.8844302439729809,
+        "confusion_matrix": {
+          "tn": 56649,
+          "fp": 2,
+          "fn": 17,
+          "tp": 77
+        },
+        "n": 56745,
+        "n_fraud": 94,
+        "prevalence": 0.0016565336152965019
+      },
+      "test": {
+        "threshold": 0.7094265222549438,
+        "accuracy": 0.9995065731505305,
+        "precision": 0.9855072463768116,
+        "recall": 0.7157894736842105,
+        "f1": 0.8292682926829269,
+        "roc_auc": 0.9646191036716962,
+        "auprc": 0.8277308295717388,
+        "confusion_matrix": {
+          "tn": 56650,
+          "fp": 1,
+          "fn": 27,
+          "tp": 68
+        },
+        "n": 56746,
+        "n_fraud": 95,
+        "prevalence": 0.0016741268107003137
+      },
+      "fit_seconds": 3.1595797538757324
+    },
+    "lightgbm": {
+      "display_name": "LightGBM",
+      "strategy": "class_weight",
+      "params": {
+        "n_estimators": 200,
+        "num_leaves": 31,
+        "learning_rate": 0.1,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_samples": 20
+      },
+      "threshold": 0.6385142951777859,
+      "train_auprc": 1.0,
+      "validation": {
+        "threshold": 0.6385142951777859,
+        "accuracy": 0.9997004141334038,
+        "precision": 0.9529411764705882,
+        "recall": 0.8617021276595744,
+        "f1": 0.9050279329608938,
+        "roc_auc": 0.9689545582752478,
+        "auprc": 0.8870183782091374,
+        "confusion_matrix": {
+          "tn": 56647,
+          "fp": 4,
+          "fn": 13,
+          "tp": 81
+        },
+        "n": 56745,
+        "n_fraud": 94,
+        "prevalence": 0.0016565336152965019
+      },
+      "test": {
+        "threshold": 0.6385142951777859,
+        "accuracy": 0.9994889507630493,
+        "precision": 0.9230769230769231,
+        "recall": 0.7578947368421053,
+        "f1": 0.8323699421965319,
+        "roc_auc": 0.9686824871396333,
+        "auprc": 0.8255822234979784,
+        "confusion_matrix": {
+          "tn": 56645,
+          "fp": 6,
+          "fn": 23,
+          "tp": 72
+        },
+        "n": 56746,
+        "n_fraud": 95,
+        "prevalence": 0.0016741268107003137
+      },
+      "fit_seconds": 3.166595220565796
+    }
+  },
+  "naive_baseline": {
+    "accuracy_always_legit": 0.9983258731892997,
+    "recall_always_legit": 0.0
+  },
+  "robustness_chronological": {
+    "split": {
+      "strategy": "chronological",
+      "train": {
+        "rows": 170235,
+        "fraud": 342,
+        "fraud_percentage": 0.2008987575997885
+      },
+      "val": {
+        "rows": 56745,
+        "fraud": 57,
+        "fraud_percentage": 0.10044937879989425
+      },
+      "test": {
+        "rows": 56746,
+        "fraud": 74,
+        "fraud_percentage": 0.1304056673598139
+      }
+    },
+    "status": "ok",
+    "threshold": 0.9185359582899337,
+    "validation": {
+      "threshold": 0.9185359582899337,
+      "accuracy": 0.9996123006432285,
+      "precision": 0.8888888888888888,
+      "recall": 0.7017543859649122,
+      "f1": 0.7843137254901961,
+      "roc_auc": 0.9301182588845809,
+      "auprc": 0.5975626322666702,
+      "confusion_matrix": {
+        "tn": 56683,
+        "fp": 5,
+        "fn": 17,
+        "tp": 40
+      },
+      "n": 56745,
+      "n_fraud": 57,
+      "prevalence": 0.0010044937879989425
+    },
+    "test": {
+      "threshold": 0.9185359582899337,
+      "accuracy": 0.9994360836006062,
+      "precision": 0.828125,
+      "recall": 0.7162162162162162,
+      "f1": 0.7681159420289855,
+      "roc_auc": 0.973385732217254,
+      "auprc": 0.6110372531059782,
+      "confusion_matrix": {
+        "tn": 56661,
+        "fp": 11,
+        "fn": 21,
+        "tp": 53
+      },
+      "n": 56746,
+      "n_fraud": 74,
+      "prevalence": 0.0013040566735981391
+    }
+  },
+  "split_summary": {
+    "strategy": "stratified_random",
+    "train": {
+      "rows": 170235,
+      "fraud": 284,
+      "fraud_percentage": 0.16682820806532148
+    },
+    "val": {
+      "rows": 56745,
+      "fraud": 94,
+      "fraud_percentage": 0.16565336152965018
+    },
+    "test": {
+      "rows": 56746,
+      "fraud": 95,
+      "fraud_percentage": 0.16741268107003138
+    }
+  },
+  "cleaning": {
+    "rows_in": 284807,
+    "null_target_removed": 0,
+    "duplicates_removed": 1081,
+    "rows_out": 283726
+  },
+  "confusion_explanations": {
+    "True Positive (TP)": "A fraudulent transaction correctly identified as fraud.",
+    "True Negative (TN)": "A legitimate transaction correctly identified as legitimate.",
+    "False Positive (FP)": "A legitimate transaction wrongly flagged as fraud - an annoyed customer, a blocked purchase and manual-review cost.",
+    "False Negative (FN)": "A fraudulent transaction wrongly accepted as legitimate - direct financial loss, so usually the costlier error in fraud detection."
+  },
+  "quick_mode": false,
+  "training_seconds": 258.79551887512207
+}
